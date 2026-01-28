@@ -22,3 +22,17 @@ function verNyomas(){
       const diasztolés = Math.floor(Math.random() * (120 - 60) + 60); 
       return `${szisztolés}/${diasztolés}`;
 }
+
+const ember = [];
+for (let i = 0; i < 10; i++) {
+    const emb = {
+        nev: nevGeneralas(),
+        vernyomas: verNyomas(),
+    };
+    ember.push(emb);
+}
+
+const json = JSON.stringify(ember, null, 2);
+
+const filePath = path.join("public", "test.json");
+fs.writeFileSync(filePath, json, "utf-8");
