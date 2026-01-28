@@ -1,24 +1,23 @@
-import './style.css'
-import javascriptLogo from './javascript.svg'
-import viteLogo from '/vite.svg'
-import { setupCounter } from './counter.js'
+async function tablaBetoltes() {
+  try {
+    const response = await fetch("/test.json");
+    const adatok = await response.json();
 
-document.querySelector('#app').innerHTML = `
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="${viteLogo}" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">
-      <img src="${javascriptLogo}" class="logo vanilla" alt="JavaScript logo" />
-    </a>
-    <h1>Hello Vite!</h1>
-    <div class="card">
-      <button id="counter" type="button"></button>
-    </div>
-    <p class="read-the-docs">
-      Click on the Vite logo to learn more
-    </p>
-  </div>
-`
+    const tbody = document.getElementById("tabla");
 
-setupCounter(document.querySelector('#counter'))
+    adatok.forEach(function (elem) {
+      const tr = document.createElement("tr");
+
+      tr.innerHTML =
+        "<td>" + elem.nev + "</td>" +
+        "<td>" + elem.vernyomas + "</td>";
+
+      tbody.appendChild(tr);
+    });
+
+  } catch (err) {
+    console.error("Hiba az adatok betöltésekor:", err);
+  }
+}
+
+tablaBetoltes();
